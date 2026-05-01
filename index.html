@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4536258401356467"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みんくら‐食事と冷蔵庫を一括管理
+  </title>
+
+  <style>
+   * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(to bottom, #fff4e6, #f6e7d8);
+  min-height: 100vh;
+  margin: 0;
+  color: #333;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  min-height: 100vh;
+  padding: 18px 14px 28px;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+
+  border-radius: 20px;
+
+  box-shadow: 0 12px 30px rgba(150, 80, 0, 0.12);
+}
+
+h1 {
+  text-align: center;
+  color: #ff6b00;
+  font-size: 28px;
+  margin: 6px 0 18px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0;
+  border-radius: 14px;
+  border: 1px solid #e4ded6;
+  background: #fffdfa;
+  font-size: 16px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #ffb37a;
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.12);
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #ffb37a;
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.10);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.main-add {
+  width: 100%;
+  padding: 13px 14px;
+
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  color: white;
+
+  border-radius: 14px;
+  margin-top: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow: 0 8px 18px rgba(255, 107, 0, 0.25);
+}
+
+.main-add:hover {
+  opacity: 0.95;
+}
+
+.form-box,
+.tool-box,
+#todayList,
+#alertBox,
+#noticeBox {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(230, 223, 214, 0.9);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(40, 20, 0, 0.06);
+}
+
+.tool-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.quick button {
+  width: auto;
+  padding: 8px 12px;
+  font-size: 12px;
+
+  border-radius: 999px;
+
+  background: #fff1e6;
+  color: #ff6b00;
+
+  font-weight: 700;
+  border: 1px solid #ffd8bf;
+}
+
+.quick button:hover {
+  background: #ffe4d0;
+}
+
+#noticeBox {
+  background: linear-gradient(135deg, #fff6cc, #fff0b3);
+  border: 1px solid #ecd66f;
+  color: #6f5700;
+  font-size: 14px;
+  display: none;
+}
+
+#alertBox {
+  background: linear-gradient(135deg, #ffe6e6, #ffd9d9);
+  border: 1px solid #ffb8b8;
+}
+
+h3 {
+  margin: 8px 4px 8px;
+  font-size: 15px;
+  color: #6f5a46;
+}
+
+#todayList {
+  padding: 10px 14px;
+}
+
+#todayList li {
+  list-style: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 8px 0;
+}
+
+#todayList li:last-child {
+  border-bottom: none;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  list-style: none;
+  margin: 10px 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(231, 223, 214, 0.9);
+  box-shadow: 0 10px 20px rgba(50, 25, 0, 0.07);
+}
+
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.top-row span {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #40352d;
+}
+
+.top-row div button {
+  width: auto;
+  padding: 5px 8px;
+  font-size: 12px;
+  margin-left: 4px;
+
+  border-radius: 10px;
+
+  background: #ffe8d6;
+  color: #ff6b00;
+}
+
+.top-row div button:hover {
+  background: #ebe4db;
+}
+
+.delete {
+  background: linear-gradient(135deg, #ff5e5e, #e64545) !important;
+  color: white !important;
+
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.warning {
+  font-size: 12px;
+  margin-top: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #c44141;
+}
+
+@media (min-width: 600px) {
+  .tool-box {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .tool-box input {
+    flex: 1.6;
+    margin: 0;
+  }
+
+  .tool-box select {
+    flex: 1;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 14px 12px 24px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .top-row {
+    gap: 8px;
+  }
+
+  .top-row span {
+    font-size: 13px;
+  }
+
+  .top-row div button {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+
+  .warning {
+    font-size: 11px;
+  }
+}
+
+.ad-box {
+  margin: 20px 0;
+  padding: 18px;
+  text-align: center;
+
+  background: #fff3e6;
+  border: 1px dashed #ffb37a;
+
+  border-radius: 12px;
+  font-size: 12px;
+  color: #a05a00;
+}
+
+
+
+.main-add {
+  width: 100%;
+}
+
+.form-box {
+  overflow: hidden;
+}
+
+.info-box {
+  background: rgba(255,255,255,0.85);
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5f5348;
+}
+
+.form-box,
+.tool-box,
+.info-box {
+  overflow: hidden;
+}
+
+.info-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #6f4b2a;
+}
+
+.info-box summary::-webkit-details-marker {
+  color: #ff6b00;
+}
+
+input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0;
+  border-radius: 14px;
+  border: 1px solid #e4ded6;
+  background: #fffdfa;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+input[type="date"] {
+  width: 100%;
+}
+
+/* 最終上書き：日付欄のはみ出し修正 */
+.form-box {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.form-box input,
+.form-box select,
+.form-box .main-add {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+#date {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input-label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6f4b2a;
+}
+
+.sub-text {
+  font-size: 11px;
+  color: #999;
+  font-weight: normal;
+}
+
+#date {
+  height: 48px;
+}
+.memo-box {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(230, 223, 214, 0.9);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(40, 20, 0, 0.06);
+}
+
+#memoList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.memo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.memo-check {
+  width: auto;
+}
+
+.qty-input {
+  width: 60px;
+  padding: 4px;
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.qty-input {
+  text-align: center;
+}
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.qty-box button {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: #ffe8d6;
+  color: #ff6b00;
+}
+
+.qty-box button {
+  background: #fff1e6;
+  border-radius: 10px;
+  transition: all 0.1s ease;
+}
+
+.qty-box button:active {
+  background: #ffd8bf;
+  transform: scale(0.9);
+}
+
+.qty-input {
+  width: 50px;
+  text-align: center;
+  padding: 4px;
+  font-size: 13px;
+}
+
+button {
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+button:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.main-add {
+  background: linear-gradient(135deg, #ff7a1a, #ff5a00);
+  box-shadow: 0 4px 10px rgba(255, 107, 0, 0.25);
+}
+
+.main-add:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 6px rgba(255, 107, 0, 0.35);
+}
+
+button:active {
+  opacity: 0.9;
+}
+
+.delete:active {
+  background: #d63c3c !important;
+  transform: scale(0.95);
+}
+
+button {
+  user-select: none;
+}
+
+.food-check {
+  width: auto;
+  margin-right: 8px;
+}
+
+.delete-selected {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff5e5e, #e64545);
+  color: white;
+  font-weight: 700;
+}
+
+.food-check {
+  transform: scale(1.6);
+  margin-right: 10px;
+}
+
+.memo-box summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #6f4b2a;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+
+<body>
+
+<details class="info-box">
+  <summary>このアプリについて・使い方・プライバシーポリシー</summary>
+>
+  <h3>このアプリについて</h3>
+  <p>みんくらは、食材と賞味期限をかんたんに管理できる冷蔵庫管理アプリです。</p>
+<p>
+このアプリは一人暮らしや家庭での食材管理を楽にするために作られました。
+</p>
+  <h3>使い方</h3>
+  <p>食材名、カテゴリ、賞味期限を入力して追加すると、期限が近い食材や期限切れの食材を確認できます。</p>
+
+  <h3>プライバシーポリシー</h3>
+  <p>
+本サイトでは、広告配信やアクセス解析のためにCookie等を使用する場合があります。
+第三者配信事業者（Googleなど）がユーザーの興味に応じた広告を表示することがあります。
+</p>
+
+</details>
+
+  <div class="container">
+
+    <h1>🍳 みんくら</h1>
+<div id="alertBox"></div>
+<div id="noticeBox"></div>
+<details class="memo-box" open>
+  <summary>🛒 買い物メモ</summary>
+
+  <!-- メモ入力欄とかmemoListとか -->
+
+</details>
+
+  <input id="memoInput" placeholder="買うものを入力">
+  <button class="main-add" onclick="addMemo()">メモに追加</button>
+
+  <ul id="memoList"></ul>
+<label for="memoCategory" class="input-label">カテゴリ</label>
+<select id="memoCategory">
+  <option value="野菜">野菜</option>
+  <option value="肉">肉</option>
+  <option value="飲み物">飲み物</option>
+  <option value="その他">その他</option>
+</select>
+  <label for="memoDate" class="input-label">買ったものの賞味期限 / 消費期限</label>
+<input type="date" id="memoDate">
+
+<button class="main-add" onclick="addSelectedMemosToFoods()">
+  選択したものを冷蔵庫に追加
+</button>
+<div class="ad-box">
+  広告エリア
+</div>
+</div>   
+
+
+    <input id="food" placeholder="食材を入力">
+
+    <div class="quick">
+      <button onclick="quickAdd('卵')">卵</button>
+      <button onclick="quickAdd('牛乳')">牛乳</button>
+      <button onclick="quickAdd('パン')">パン</button>
+    </div>
+
+    <select id="category">
+      <option value="野菜">野菜</option>
+      <option value="肉">肉</option>
+      <option value="飲み物">飲み物</option>
+      <option value="その他">その他</option>
+    </select>
+
+    <label for="date" class="input-label">
+  賞味期限 / 消費期限
+  <span class="sub-text">（期限日）</span>
+</label>
+    <input type="date" id="date">
+
+    <button class="main-add" onclick="addFood()">追加</button>
+
+
+
+</div>
+    <div class="tool-box">
+    <input id="search" placeholder="検索" oninput="renderFoods()">
+
+    <select id="filterCategory" onchange="renderFoods()">
+      <option value="全部">全部</option>
+      <option value="野菜">野菜</option>
+      <option value="肉">肉</option>
+      <option value="飲み物">飲み物</option>
+      <option value="その他">その他</option>
+    </select>
+
+    <select id="sortType" onchange="renderFoods()">
+      <option value="date">期限順</option>
+      <option value="name">名前順</option>
+      <option value="quantity">数量順</option>
+    </select>
+ </div>
+<h3>📅 今日追加</h3>
+<ul id="todayList"></ul>
+
+<button class="delete-selected" onclick="deleteSelectedFoods()">
+  選択した食材をまとめて削除
+</button>
+
+    <ul id="list"></ul>
+
+  </div>
+
+<script>
+let foods = JSON.parse(localStorage.getItem("foods")) || [];
+let memos = JSON.parse(localStorage.getItem("memos")) || [];
+
+function addFood() {
+  const name = document.getElementById("food").value;
+  const date = document.getElementById("date").value;
+  const category = document.getElementById("category").value;
+
+  if (!name || !date) return;
+
+const today = new Date().toISOString().slice(0, 10);
+
+ foods.push({
+  id: Date.now(),
+  name,
+  date,
+  category,
+  quantity: 1,
+  createdAt: today
+});
+  document.getElementById("food").value = "";
+  document.getElementById("date").value = "";
+
+  renderFoods();
+}
+
+function deleteFood(id) {
+  foods = foods.filter(item => item.id !== id);
+  renderFoods();
+}
+function deleteSelectedFoods() {
+  const checkedBoxes = document.querySelectorAll(".food-check:checked");
+
+  if (checkedBoxes.length === 0) {
+    alert("削除する食材を選んでね");
+    return;
+  }
+
+  const isOk = confirm(`${checkedBoxes.length}件の食材を削除しますか？`);
+
+  if (!isOk) {
+    return;
+  }
+
+  const selectedIds = Array.from(checkedBoxes).map(box => Number(box.value));
+
+  foods = foods.filter(item => !selectedIds.includes(item.id));
+
+  renderFoods();
+}
+function addMemo() {
+  const input = document.getElementById("memoInput");
+  const text = input.value;
+
+  if (!text) return;
+
+  memos.push({
+    id: Date.now(),
+    text
+  });
+
+  input.value = "";
+  renderMemos();
+}
+
+function deleteMemo(id) {
+  memos = memos.filter(memo => memo.id !== id);
+  renderMemos();
+}
+
+function renderMemos() {
+  const memoList = document.getElementById("memoList");
+  memoList.innerHTML = "";
+
+  memos.forEach(memo => {
+    const li = document.createElement("li");
+
+    li.innerHTML = `
+  <label class="memo-item">
+    <input type="checkbox" class="memo-check" value="${memo.id}">
+    <span>${memo.text}</span>
+  </label>
+  <button class="delete" onclick="deleteMemo(${memo.id})">削除</button>
+`;
+
+    memoList.appendChild(li);
+  });
+
+  localStorage.setItem("memos", JSON.stringify(memos));
+}
+
+function addSelectedMemosToFoods() {
+  const memoDate = document.getElementById("memoDate").value;
+ const memoCategory = document.getElementById("memoCategory").value;
+  const checkedBoxes = document.querySelectorAll(".memo-check:checked");
+
+  if (!memoDate) {
+    alert("賞味期限 / 消費期限を入力してね");
+    return;
+  }
+
+  if (checkedBoxes.length === 0) {
+    alert("冷蔵庫に追加するものを選んでね");
+    return;
+  }
+
+  checkedBoxes.forEach(box => {
+    const memoId = Number(box.value);
+    const memo = memos.find(m => m.id === memoId);
+
+    if (memo) {
+      foods.push({
+        id: Date.now() + Math.random(),
+        name: memo.text,
+        date: memoDate,
+        category: memoCategory,
+        quantity: 1
+      });
+    }
+  });
+
+  memos = memos.filter(memo => {
+    return !Array.from(checkedBoxes).some(box => Number(box.value) === memo.id);
+  });
+
+  document.getElementById("memoDate").value = "";
+
+  renderFoods();
+  renderMemos();
+}
+
+function changeQty(id, amount) {
+  const item = foods.find(f => f.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+  if (item.quantity < 1) item.quantity = 1;
+
+  renderFoods();
+}
+
+function updateQty(id, value) {
+  const item = foods.find(f => f.id === id);
+  if (!item) return;
+
+  const num = Number(value);
+  if (num < 1 || isNaN(num)) {
+    item.quantity = 1;
+  } else {
+    item.quantity = num;
+  }
+
+  renderFoods();
+}
+
+function quickAdd(name) {
+  document.getElementById("food").value = name;
+}
+
+function renderFoods() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  const alertBox = document.getElementById("alertBox");
+  alertBox.innerHTML = "";
+
+  const noticeBox = document.getElementById("noticeBox");
+  noticeBox.innerHTML = "";
+  noticeBox.style.display = "none";
+
+  const search = document.getElementById("search").value.toLowerCase();
+  const filterCategory = document.getElementById("filterCategory").value;
+  const sortType = document.getElementById("sortType").value;
+
+  foods.sort((a, b) => {
+    if (sortType === "name") return a.name.localeCompare(b.name, "ja");
+    if (sortType === "quantity") return b.quantity - a.quantity;
+    return new Date(a.date) - new Date(b.date);
+  });
+
+  let hasAlert = false;
+  let expiredCount = 0;
+  let soonCount = 0;
+
+  foods
+    .filter(item => item.name.toLowerCase().includes(search))
+    .filter(item => filterCategory === "全部" || item.category === filterCategory)
+    .forEach(item => {
+
+      if (!item.quantity) item.quantity = 1;
+      if (!item.id) item.id = Date.now() + Math.random();
+
+      const li = document.createElement("li");
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      const expireDate = new Date(item.date);
+      expireDate.setHours(0,0,0,0);
+
+      const diffDays = (expireDate - today) / (1000 * 60 * 60 * 24);
+
+      let warning = "";
+
+      if (diffDays < 0) {
+        expiredCount++;
+
+        if (!hasAlert) {
+          alertBox.innerHTML = "⚠️ 期限切れの食材<br>";
+          hasAlert = true;
+        }
+
+        alertBox.innerHTML += `・${item.name}<br>`;
+        warning = "⚠️期限切れ";
+        li.style.background = "#ffcccc";
+
+      } else if (diffDays <= 3) {
+        soonCount++;
+        warning = "⏰そろそろ";
+        li.style.background = "#fff3cd";
+      }
+
+      li.innerHTML = `
+        <div class="top-row">
+          <input type="checkbox" class="food-check" value="${item.id}">
+
+          <span>[${item.category}] ${item.name}（${item.date}） ×${item.quantity}</span>
+
+          <div class="qty-box">
+            <button onclick="changeQty(${item.id}, -1)">−</button>
+
+            <input type="number" class="qty-input" value="${item.quantity}" min="1"
+              onchange="updateQty(${item.id}, this.value)">
+
+            <button onclick="changeQty(${item.id}, 1)">＋</button>
+            <button class="delete" onclick="deleteFood(${item.id})">削除</button>
+          </div>
+        </div>
+
+        ${warning ? `<div class="warning">${warning}</div>` : ""}
+      `;
+
+      list.appendChild(li);
+    });
+
+  if (expiredCount > 0 || soonCount > 0) {
+    let message = "";
+
+    if (expiredCount > 0) {
+      message += `⚠️ 期限切れ ${expiredCount}件 `;
+    }
+
+    if (soonCount > 0) {
+      message += `⏰ 期限近いもの ${soonCount}件`;
+    }
+
+    noticeBox.innerHTML = message;
+    noticeBox.style.display = "block";
+  }
+
+  localStorage.setItem("foods", JSON.stringify(foods));
+}
+renderFoods();
+renderMemos();
+</script>
+
+<hr>
+
+<p style="font-size:12px; color:#777; text-align:center;">
+  © 2026 みんくら
+</p>
+
+<p style="font-size:12px; text-align:center;">
+  <a href="#">プライバシーポリシー</a>
+</p>
+
+</body>
+</html>
